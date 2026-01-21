@@ -24,7 +24,7 @@ Nous voulons que cette application soit accessible à tous. Une attention partic
 Chaque utilisateur a des besoins différents selon la météo ou ses envies. L'application proposera :
 
 * **Choix du mode de déplacement :**
-    * **Indoor :** Pour rester au chaud l'hiver (tunnels, passerelles).
+    * **Indoor :** Pour rester au chaud l'hiver (passerelles).
     * **Outdoor :** Pour profiter du beau temps entre les pavillons.
 * **Itinéraires complexes :** Possibilité d'ajouter des **arrêts en chemin** (ex: passer à la caféteria avant d'aller en cours).
 
