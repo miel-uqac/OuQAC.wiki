@@ -3,8 +3,9 @@
 Pour permettre la navigation de salle à salle au sein de l'université, nous avons besoin d'un moteur de calcul capable de trouver le chemin le plus court entre deux salles.
 
 ### 1. ngraph.path
-**Type :** Moteur de pathfinding sur graphes
-**Status :** Sélectionnée
+* **Lien :** https://github.com/anvaka/ngraph.graph
+* **Type :** Moteur de pathfinding sur graphes
+* **Status :** Sélectionnée
 
 Cette bibliothèque se concentre exclusivement sur la logique mathématique de la recherche de chemin sans se soucier du rendu visuel.
 
@@ -17,8 +18,9 @@ Cette bibliothèque se concentre exclusivement sur la logique mathématique de l
 * **Verdict :** La solution la plus efficace. Elle implémente l'algorithme $A^*$ (A-Star) de manière optimisée pour les graphes de navigation garantissant une réponse instantanée sur mobile.
 
 ### 2. PathFinding.js 
-**Type :** Pathfinding sur grille
-**Status :** Plan B (Approche matricielle)
+* **Lien :** https://github.com/qiao/PathFinding.js
+* **Type :** Pathfinding sur grille
+* **Status :** Plan B (Approche matricielle)
 
 Bibliothèque conçue initialement pour les jeux vidéo 2D.
 
@@ -30,8 +32,9 @@ Bibliothèque conçue initialement pour les jeux vidéo 2D.
 * **Verdict :** Très facile à comprendre pour un débutant mais techniquement limitante pour une cartographie précise hors d'un contexte "jeu vidéo".
 
 ### 3. Graphology
-**Type :** Bibliothèque généraliste de manipulation de graphes
-**Status :** Option pour besoins complexes
+* **Lien :** https://graphology.github.io
+* **Type :** Bibliothèque généraliste de manipulation de graphes
+* **Status :** Option pour besoins complexes
 
 Considérée comme la "librairie standard" pour les graphes en JS, elle permet une manipulation très fine des données.
 
