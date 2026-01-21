@@ -1,6 +1,6 @@
 # Missions & Objectifs du Projet
 
-Voici les piliers qui guident le développement de "OùQAC?".
+Voici les objectifs qui guident le développement de "OùQAC?".
 
 ---
 
