@@ -1,102 +1,95 @@
-# Planning Prévisionnel - Projet Indoor Mapping (135h)
+# 📅 Planning de Réalisation - OùQAC? (135h)
 
-Ce document détaille la planification des 15 semaines de stage, à raison de 9h par semaine.
-**Objectif principal :** Livrer une application web mobile permettant de se localiser et de tracer un itinéraire dans l'université.
+Ce document détaille la planification des 15 semaines de projet, à raison de 9h par semaine.
+**Objectif principal :** Livrer une Web App Mobile permettant de se localiser et de tracer un itinéraire au sein de l'UQAC.
 
 ---
 
-## Phase 1 : Analyse, Choix Techniques & POC (Semaines 1-3)
-*L'objectif est de valider la faisabilité technique avant de coder l'application entière.*
+## 🟢 Phase 1 : Analyse & Administration (Terminé - Semaines 1-5)
+*L'objectif était de créer l'outil de gestion pour générer les données de la carte.*
 
 ### Semaine 1 : Lancement ✅
-- [x] Mise en place du dépôt GitHub et structure du projet
-- [x] Création des pages Wiki (Présentation, Objectifs)
-- [x] Étude comparative des bibliothèques (Leaflet vs autres, ngraph vs autres)
-- [x] Définition du planning (ce document)
+- [x] Mise en place du dépôt GitHub et structure du projet.
+- [x] Création des pages Wiki (Présentation, Objectifs).
+- [x] Étude comparative des bibliothèques (Leaflet vs autres).
+- [x] Définition du planning initial.
 
-### Semaine 2 : Conception des Données & Mockups
-- [ ] **Data Structure :** Définir le format JSON des données
-    - *Exemple : Comment stocker un nœud ? (id, x, y, nom) ? Comment stocker un lien ? (source, target, poids)*
-- [ ] **Maquettes :** Dessiner sur papier/Figma l'interface "Étudiant" (Recherche + Carte) et l'interface "Admin" (Ajout de points)
-- [ ] Récupérer les plans de l'université (images haute qualité) et les nettoyer si nécessaire
+### Semaine 2 : Conception & Design (Utilisateur) ✅
+- [x] Définition des missions et piliers du projet.
+- [x] Conception et création de la maquette Figma pour le **Panel Communauté**.
 
-### Semaine 3 : Proof of Concept (POC)
-- [ ] **POC Leaflet :** Réussir à afficher une image statique du plan avec `L.ImageOverlay` et récupérer les coordonnées (x, y) au clic de la souris
-- [ ] **POC ngraph :** Créer un petit script JS isolé qui calcule le chemin le plus court entre 3 points fictifs
-- [ ] **Validation :** Confirmer que les coordonnées de Leaflet peuvent être utilisées par ngraph
+### Semaine 3 : Conception & Design (Admin) ✅
+- [x] Conception et création de la maquette Figma pour le **Panel Admin**.
+- [x] Prise en main technique et exploration approfondie de Leaflet.
 
----
+### Semaine 4 : Développement Admin (Fondations) ✅
+- [x] Mise en place de la carte interactive sur le panel admin.
+- [x] Implémentation fonctionnelle de la création de nœuds et de chemins.
+- [x] Développement du système d'importation/exportation JSON.
 
-## Phase 2 : Le Cœur du Réacteur & Outil Admin (Semaines 4-7)
-*L'objectif est de créer les outils pour que la carte fonctionne.*
-
-### Semaine 4 : Développement "Admin Panel" (Partie 1 - Éditeur)
-*Note : Il est crucial de faire ça tôt pour pouvoir créer les données de test.*
-- [ ] Créer une interface simple affichant la carte.
-- [ ] Fonctionnalité : "Click-to-Create". Je clique sur la carte, ça ajoute un marqueur visuel
-- [ ] Fonctionnalité : "Link-Nodes". Je sélectionne deux marqueurs, ça trace un trait entre eux
-
-### Semaine 5 : Développement "Admin Panel" (Partie 2 - Export)
-- [ ] Gérer les métadonnées : Pouvoir donner un nom à un nœud (ex: "Salle P2-1020", "Cafétéria")
-- [ ] **Bouton Export :** Un bouton qui génère/télécharge le fichier `graph.json` final contenant tous les nœuds et liens créés
-- [ ] *Livrable : Un outil brut permettant de digitaliser les couloirs*
-
-### Semaine 6 : Intégration du Pathfinding
-- [ ] Importer le fichier `graph.json` généré par l'admin dans l'app principale
-- [ ] Connecter `ngraph.path` aux données réelles
-- [ ] Créer la fonction qui traduit le résultat du pathfinding (liste de nœuds) en `L.Polyline` (ligne visuelle) sur la carte Leaflet
-
-### Semaine 7 : Prototype Fonctionnel (Alpha)
-- [ ] Assemblage : L'utilisateur peut cliquer sur un point A et un point B et la ligne se dessine
-- [ ] Test sur mobile : Vérifier que le zoom et le déplacement fonctionnent bien sur téléphone
-- [ ] **Revue mi-stage :** Démo technique (même si l'interface est encore brute)
+### Semaine 5 : Développement Admin (Finalisation) ✅
+- [x] Correction de bugs et refonte de l'ergonomie des outils de dessin.
+- [x] Implémentation de la gestion des plans et des étages.
+- [x] Finalisation du Panel Admin : Outil prêt pour la digitalisation du campus.
 
 ---
 
-## Phase 3 : Interface Utilisateur & Expérience (Semaines 8-11)
-*Maintenant que ça marche, on rend l'application utilisable pour un étudiant.*
+## 🔵 Phase 2 : Développement Panel Communauté (Semaines 6-9)
+*L'objectif est de créer l'application utilisateur finale accessible aux étudiants.*
 
-### Semaine 8 : UI/UX Mobile (Interface Étudiant)
-- [ ] 
-- [ ] 
-- [ ] 
+### Semaine 6 : Architecture de l'App Utilisateur
+- [ ] Initialisation de la structure de la Web App Mobile (Panel Communauté).
+- [ ] Intégration de la carte Leaflet côté utilisateur.
+- [ ] Chargement dynamique des données JSON exportées depuis l'Admin.
+- [ ] Mise en place du menu de recherche de salles.
 
-### Semaine 9 : Système de Navigation ("Wayfinding")
-- [ ] 
-- [ ] 
-- [ ] 
+### Semaine 7 : Système de Navigation
+- [ ] Développement de la logique de parcours du graphe.
+- [ ] Fonction de recherche de l'itinéraire entre deux points (Départ/Arrivée).
+- [ ] Affichage visuel du tracé du chemin sur la carte Leaflet.
 
-### Semaine 10 : Finalisation Admin & Gestion des données
-- [ ] 
-- [ ] 
-- [ ] 
+### Semaine 8 : UI/UX Mobile & Accessibilité
+- [ ] Intégration du design Figma (CSS responsive pour mobile).
+- [ ] Gestion des étages côté utilisateur.
+- [ ] Implémentation des filtres d'accessibilité.
 
-### Semaine 11 : Optimisation & Refactoring
-- [ ] 
-- [ ] 
-- [ ] 
+### Semaine 9 : Finalisation et détails
+- [ ] Système de points d'intérêts.
+- [ ] Visualisation de la météo.
+- [ ] Système de scan (optionnel) : Permettre de scanner un numéro de salle pour définir son point de départ.
+- [ ] Optimisation des performances de la carte sur mobile.
 
 ---
 
-## Phase 4 : Livraison & Documentation (Semaines 12-15)
-*Préparation de la fin de stage.*
+## 🟡 Phase 3 : Données & Tests (Semaines 10-12)
+*Digitalisation réelle et fiabilisation.*
 
-### Semaine 12 : Version Beta (Feature Complete)
-- [ ] L'application possède toutes ses fonctionnalités principales
-- [ ] Tests utilisateurs : Demander à 2-3 amis d'essayer de trouver une salle avec l'appli
-- [ ] Correction des bugs critiques remontés par les tests
+### Semaine 10 : Digitalisation du Campus (Saisie des données)
+- [ ] Utilisation intensive de l'outil Admin pour créer les nœuds/chemins du pavillon principal.
+- [ ] Vérification de la cohérence des données (liaisons entre étages, escaliers, ascenseurs).
 
-### Semaine 13 : Documentation Technique
-- [ ] Rédiger le `README.md`
-- [ ] Rédiger la documentation
-- [ ] Finaliser le Wiki GitHub
+### Semaine 11 : Raffinement de l'Itinéraire
+- [ ] Gestion des trajets multi-étages (indicateurs visuels "monter/descendre").
+- [ ] Tests de robustesse de l'algorithme de navigation.
 
-### Semaine 14 : Documentation Utilisateur & Rapport
-- [ ] Créer un petit guide utilisateur (ou une page d'aide dans l'app).
-- [ ] Rédaction du rapport de stage / projet.
-- [ ] Préparation de la présentation de soutenance.
+### Semaine 12 : Version Beta & Recette
+- [ ] Tests utilisateurs en conditions réelles dans les couloirs de l'UQAC.
+- [ ] Correction des bugs critiques remontés.
+- [ ] Optimisation du temps de chargement des images de plans.
 
-### Semaine 15 : Polissage final & Soutenance
-- [ ] Derniers ajustements cosmétiques (Logo, Favicon, Titres).
-- [ ] Vérification finale du dépôt GitHub (Code propre, pas de fichiers inutiles).
-- [ ] **LIVRAISON FINALE.**
+---
+
+## 🔴 Phase 4 : Livraison & Clôture (Semaines 13-15)
+*Documentation et présentation finale.*
+
+### Semaine 13 : Documentation Technique & Wiki
+- [ ] Finalisation du Wiki GitHub (Documentation du format JSON, guide de l'algo).
+
+### Semaine 14 : Rapport Final & Guide Utilisateur
+- [ ] Rédaction de la documentation du projet.
+- [ ] Création d'un guide d'utilisation rapide intégré à l'application.
+
+### Semaine 15 : Livraison
+- [ ] Polissage final.
+- [ ] Mise en production.
+- [ ] **LIVRAISON FINALE DU PROJET.**
