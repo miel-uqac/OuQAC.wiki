@@ -34,7 +34,7 @@ Pour éviter d'avoir un fichier JavaScript géant et illisible, le code est segm
 * **`state.js`** : C'est la "mémoire" de l'application. Il stocke l'état actuel (l'étage affiché, les nœuds et chemins chargés, l'élément sélectionné, etc.). Tous les autres fichiers viennent lire ou modifier ce state.
 * **`map.js`** : Gère exclusivement l'initialisation de Leaflet, le chargement des tuiles/plans (`/plans/`) et la logique de changement d'étage.
 * **`config.js`** : Centralise toutes les variables de configuration (couleurs des chemins, icônes, paramètres Leaflet).
-* **`main.js`** : Le chef d'orchestre. C'est le point d'entrée de l'application. Il gère principalement les événements du DOM (clics sur les boutons, swipe des menus, gestion de l'historique mobile) et appelle les bons contrôleurs.
+* **`main.js`** : Le chef d'orchestre et point d'entrée de l'application. Il écoute les événements globaux (clics, historique mobile) et fait le pont entre les actions de l'utilisateur, les algorithmes (Contrôleurs) et l'affichage visuel (Vues).
 
 #### 2. Les Contrôleurs (`/controllers/`)
 C'est ici que se trouve la "logique métier" et les algorithmes.
@@ -43,7 +43,7 @@ C'est ici que se trouve la "logique métier" et les algorithmes.
 * **`routeController.js`** *(Communauté uniquement)* : Contient le cœur du GPS, notamment la construction du graphe, l'algorithme de pathfinding (A*) et le générateur d'étapes textuelles directionnelles.
 
 #### 3. Les Vues (`/views/`)
-* **`ui.js`** *(Admin uniquement)* : Isole la logique de mise à jour des formulaires latéraux de l'éditeur (remplissage des champs de données, mise à jour des listes de recherche).
+* **`ui.js`** : Isole toute la logique de manipulation du HTML (le DOM). Dans l'Admin, il gère le remplissage des formulaires de l'éditeur. Dans la Communauté, il s'occupe des résultats de recherche, des animations de menus (swipe) et de l'affichage dynamique de l'interface de navigation GPS.
 
 ---
 
@@ -53,6 +53,6 @@ Si vous souhaitez contribuer ou modifier le code, voici comment la donnée circu
 
 1. **Action Utilisateur** : L'utilisateur clique sur un bouton dans `index.html`.
 2. **Écouteur** : `main.js` intercepte ce clic.
-3. **Logique** : `main.js` fait appel à un ou plusieurs Contrôleurs (`routeController.js`, etc.) pour traiter l'action.
-4. **Mise à jour** : Les Contrôleurs modifient les données dans `state.js` et mettent à jour les éléments Leaflet via `map.js`.
-5. **Rendu** : L'interface (`ui.js` ou `main.js`) est rafraîchie pour refléter le nouvel état.
+3. **Logique** : `main.js` fait appel à un ou plusieurs Contrôleurs (`routeController.js`, etc.) pour traiter l'action ou les calculs.
+4. **Mise à jour** : Les Contrôleurs modifient les données dans `state.js` et mettent à jour les éléments de la carte Leaflet via `map.js`.
+5. **Rendu** : L'interface HTML est rafraîchie via le fichier **`ui.js`** pour refléter le nouvel état.
