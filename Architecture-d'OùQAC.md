@@ -1,4 +1,4 @@
-L'application **OùQAC** a été pensée pour être légère, performante et maintenable. Elle repose entièrement sur du **Vanilla JavaScript (Modules ES6)**, couplé à la bibliothèque cartographique Leaflet.
+L'application **OùQAC** a été pensée pour être légère, performante et maintenable. Elle repose entièrement sur du **Vanilla JavaScript (Modules ES6)**, couplé à la bibliothèque cartographique [Leaflet](https://leafletjs.com/).
 
 Le projet est divisé en deux grandes applications indépendantes mais complémentaires : l'**Admin** (pour créer la carte) et la **Communauté** (pour l'utiliser).
 
