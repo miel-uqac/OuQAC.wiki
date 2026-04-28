@@ -11,41 +11,45 @@ Voici à quoi ressemble la structure principale du dépôt :
     OuQAC/
     ├── admin/              # Interface de création et d'édition de la carte
     ├── communaute/         # Interface utilisateur (GPS mobile-first)
+    ├── shared/             # Ressources de développement partagées entres les panels
     ├── graph/              # Dossier de sauvegarde du graphe (fichier JSON)
     ├── images/             # Ressources graphiques (icônes, logos, UI)
     └── plans/              # Images des plans de l'université (superposées à la carte)
 
----
+## 🧩 Structure des Applications (`shared`, `admin` & `communaute`)
 
-## 🧩 Structure des Applications (`admin` & `communaute`)
+Pour éviter la duplication de code (principe DRY) et faciliter la maintenance, le projet s'articule autour d'un socle commun (`shared`) sur lequel viennent se greffer les deux applications (`admin` et `communaute`). Celles-ci sont découpées de manière modulaire (MVC) pour séparer la logique métier de l'interface visuelle.
 
-Les deux dossiers principaux (`admin` et `communaute`) partagent exactement la même philosophie d'architecture. Ils sont découpés de manière modulaire pour séparer la logique métier de l'interface visuelle.
+### 1. Le socle commun (`shared/`)
+Le dossier **`shared`** regroupe les ressources et la logique de base partagées entre les deux applications. Il garantit que si une donnée fondamentale change (ex: un nouveau bâtiment), elle n'est modifiée qu'à un seul endroit.
+* **`js/config.js`** : Contient les constantes universelles (coordonnées de l'UQAC, limites de la carte, palettes de couleurs, et le registre global des plans SVG).
+* **`js/map.js`** : Agit comme une "boîte à outils" cartographique. Il exporte des fonctions génériques pour instancier Leaflet et pré-charger les calques d'images en mémoire.
 
-Chaque application contient à sa racine :
+### 2. Les Applications (`admin/` & `communaute/`)
+
+Chaque application contient à sa racine une structure classique :
 * **`index.html`** : La structure de l'interface.
 * **`style.css`** : Les styles et variables globales du thème.
-* **`js/`** : Le cœur de l'application.
+* **`js/`** : Le cœur spécifique de l'application.
 
-### Détail du dossier `js/`
+#### Détail du dossier `js/` de chaque application
 
-Pour éviter d'avoir un fichier JavaScript géant et illisible, le code est segmenté par responsabilités. *(Note : Vous trouverez des commentaires détaillés directement à l'intérieur de chaque fichier pour comprendre leurs fonctions spécifiques).*
+Pour éviter d'avoir un fichier JavaScript géant, le code est segmenté par responsabilités. *(Note : Vous trouverez des commentaires détaillés directement à l'intérieur de chaque fichier pour comprendre leurs fonctions spécifiques).*
 
-#### 1. Les Fichiers Cœurs
-* **`state.js`** : C'est la "mémoire" de l'application. Il stocke l'état actuel (l'étage affiché, les nœuds et chemins chargés, l'élément sélectionné, etc.). Tous les autres fichiers viennent lire ou modifier ce state.
-* **`map.js`** : Gère exclusivement l'initialisation de Leaflet, le chargement des tuiles/plans (`/plans/`) et la logique de changement d'étage.
-* **`config.js`** : Centralise toutes les variables de configuration (couleurs des chemins, icônes, paramètres Leaflet).
-* **`main.js`** : Le chef d'orchestre et point d'entrée de l'application. Il écoute les événements globaux (clics, historique mobile) et fait le pont entre les actions de l'utilisateur, les algorithmes (Contrôleurs) et l'affichage visuel (Vues).
+**A. Les Fichiers Cœurs**
+* **`state.js`** : C'est la "mémoire" locale de l'application. Il stocke l'état actuel (l'étage affiché, les nœuds et chemins chargés, l'élément sélectionné, etc.). Tous les autres fichiers viennent lire ou modifier ce state.
+* **`config.js`** : Importe la configuration partagée (`shared`) et la fusionne avec des paramètres exclusifs à l'application (ex: le zoom mobile pour la communauté, ou les réglages d'édition pour l'admin).
+* **`map.js`** : Utilise la boîte à outils `shared` pour créer la carte, puis lui applique une logique de filtrage spécifique (ex: masquer les éléments qui ne sont pas dans l'itinéraire pour la communauté, ou activer l'outil de calibrage pour l'admin).
+* **`main.js`** : Le chef d'orchestre et point d'entrée. Il écoute les événements globaux (clics, historique mobile) et fait le pont entre les actions de l'utilisateur, les algorithmes (Contrôleurs) et l'affichage visuel (Vues).
 
-#### 2. Les Contrôleurs (`/controllers/`)
-C'est ici que se trouve la "logique métier" et les algorithmes.
-* **`nodeController.js` & `pathController.js`** : Gèrent la création, la modification, la suppression et le rendu visuel des points et des lignes sur la carte.
-* **`ioController.js` / `dataController.js`** : Responsables des entrées/sorties (Sauvegarde dans le LocalStorage, import/export du fichier JSON depuis le dossier `/graph/`).
-* **`routeController.js`** *(Communauté uniquement)* : Contient le cœur du GPS, notamment la construction du graphe, l'algorithme de pathfinding (A*) et le générateur d'étapes textuelles directionnelles.
+**B. Les Contrôleurs (`/controllers/`)**
+C'est ici que se trouve la "logique métier" et les algorithmes complexes.
+* **`nodeController.js` & `pathController.js`** : Gèrent la création, la modification, la suppression et le rendu des points et des lignes sur la carte.
+* **`ioController.js` / `dataController.js`** : Responsables des entrées/sorties (Sauvegarde locale, import/export du graphe JSON depuis `/graph/`).
+* **`routeController.js`** *(Communauté uniquement)* : Contient le cœur du GPS (construction du graphe, algorithme de pathfinding A*, et générateur d'étapes textuelles et directionnelles).
 
-#### 3. Les Vues (`/views/`)
-* **`ui.js`** : Isole toute la logique de manipulation du HTML (le DOM). Dans l'Admin, il gère le remplissage des formulaires de l'éditeur. Dans la Communauté, il s'occupe des résultats de recherche, des animations de menus (swipe) et de l'affichage dynamique de l'interface de navigation GPS.
-
----
+**C. Les Vues (`/views/`)**
+* **`ui.js`** : Isole toute la logique de manipulation du HTML (le DOM). Dans l'Admin, il gère le remplissage des formulaires de l'éditeur. Dans la Communauté, il s'occupe des résultats de recherche, des animations de menus (swipe) et de l'affichage dynamique du bandeau de navigation GPS.
 
 ## 🔄 Flux de données (Data Flow)
 
