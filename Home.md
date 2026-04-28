@@ -15,8 +15,6 @@ Conçu comme une **Web App Mobile**, l'outil est accessible directement depuis u
 ### 🎓 Contexte
 Ce projet est développé par **Baptiste CREPON** dans le cadre d'un projet universitaire. Il vise à démontrer des compétences techniques en développement web, en algorithmique de chemin, et en gestion de projet, tout en répondant à un besoin réel du campus.
 
----
-
 ## 🎯 Objectifs & Missions
 [[Missions et objectifs]]
 
@@ -36,12 +34,6 @@ Afin de garantir la durabilité du projet, un **Panel Admin** complet est dével
 
 ### 5. 📚 Documentation & Transparence
 En tant que projet universitaire, la rigueur est de mise. Une documentation finale exhaustive sera fournie .
-
----
-
-## 🔗 Liens Utiles
-
-* 
 
 ---
 *Projet réalisé par Baptiste CREPON - UQAC*
