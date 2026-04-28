@@ -1,44 +1,56 @@
-# Étude comparative : Bibliothèques de Cartographie
+# 🗺️ Étude comparative : Bibliothèques de Cartographie
 
-Dans le cadre du module de navigation intérieure ("Indoor Mapping"), nous avons analysé trois bibliothèques JavaScript pour l'affichage des plans de l'université.
+Dans le cadre de la conception du module de navigation intérieure (*Indoor Mapping*), nous avons mené une étude comparative sur trois bibliothèques JavaScript majeures. L'objectif était de déterminer la solution la plus adaptée pour l'affichage interactif des plans de l'université.
 
-### 1. Leaflet
-* **Lien :** https://leafletjs.com
+---
+
+## 🥇 1. Leaflet (Solution Sélectionnée)
+
+* **Lien :** [leafletjs.com](https://leafletjs.com)
 * **Type :** Bibliothèque de rendu 2D (Raster/Vector)
-* **Status :** Sélectionnée
+* **Statut :** ✅ Sélectionnée
 
-Leaflet est un standard pour les applications cartographiques légères. Sa conception modulaire et sa popularité en font une bonne solution.
+Leaflet est le standard de facto pour les applications cartographiques web légères. Sa conception modulaire et sa grande communauté en font une solution robuste et documentée.
 
-* **Pourquoi ce choix :**
-    * **Performance Mobile :** Conçue nativement pour le mobile ("Mobile-First"), elle est extrêmement légère ce qui garantit de bonne performance en réseau pour les mobiles.
-    * **Faible complexité :** La courbe d'apprentissage est rapide, permettant de délivrer un prototype fonctionnel (MVP) dans les délais du projet.
-* **Fonctionnalité clé pour le projet :**
-    * Utilisation de la classe `L.ImageOverlay`. Elle permet de superposer une image statique (plan d'étage PNG/JPG) et de lui attribuer un système de coordonnées géographiques sans avoir à générer des tuiles cartographiques complexes.
-* **Verdict :** C'est la solution la plus **logique** pour notre projet. Elle offre le meilleur ratio *Temps de développement / Résultat* pour notre cas d'usage spécifique (plans statiques).
+**Pourquoi ce choix ?**
+* 📱 **Performance Mobile :** Conçue nativement pour le mobile (*Mobile-First*), son poids minimaliste garantit d'excellentes performances réseau et matérielles sur smartphone.
+* ⚡ **Faible complexité :** La courbe d'apprentissage est rapide, ce qui a permis de délivrer un prototype fonctionnel (MVP) dans les délais impartis.
 
-### 2. MapLibre GL JS
-* **Lien :** https://maplibre.org/maplibre-gl-js/docs/
+**Fonctionnalité clé pour OùQAC :**
+L'utilisation native de la classe `L.ImageOverlay`. Elle nous permet de superposer extrêmement facilement une image statique (les plans d'étages architecturaux au format SVG) et de lui attribuer un système de coordonnées géographiques virtuel, sans avoir à générer une infrastructure de tuiles cartographiques complexe.
+
+> **Verdict :** C'est la solution la plus **logique et pragmatique**. Elle offre de très loin le meilleur ratio *Temps de développement / Résultat final* pour notre cas d'usage spécifique axé sur des plans statiques.
+
+
+## 🥈 2. MapLibre GL JS (Plan B)
+
+* **Lien :** [maplibre.org](https://maplibre.org/maplibre-gl-js/docs/)
 * **Type :** Moteur de rendu WebGL (Vector tiles)
-* **Status :** Plan B (Si besoin de rendu vectoriel)
+* **Statut :** ⚠️ Plan B (Alternative vectorielle)
 
-Fork open-source de Mapbox GL, cette bibliothèque utilise l'accélération matérielle (GPU) pour le rendu.
+Fork open-source de Mapbox GL, cette bibliothèque utilise l'accélération matérielle (GPU) du navigateur pour offrir un rendu extrêmement pointu.
 
-* **Pourquoi ce choix :**
-    * **Rendu fluide :** L'utilisation de WebGL permet des transitions à 60fps et une fluidité parfaite lors des zooms.
-    * **Rotation de la carte :** Permet d'orienter la carte selon la direction de l'utilisateur, une fonctionnalité utile pour la navigation en temps réel.
-* **Contraintes :**
-    * La mise en place d'un système de coordonnées locales pour l'intérieur est plus complexe qu'avec Leaflet.
-    * Nécessite idéalement des plans vectoriels pour tirer parti de sa puissance.
-* **Verdict :** Une option très puissante pour un rendu "Premium" mais qui introduit une complexité technique plus élevée pour la configuration initiale.
+**Pourquoi cette option était envisagée ?**
+* 🏎️ **Rendu fluide :** L'utilisation de WebGL permet des transitions à 60 fps et une fluidité parfaite, notamment lors des zooms profonds sur la carte.
+* 🧭 **Rotation dynamique :** Permet d'orienter très naturellement la vue de la carte entière, une fonctionnalité très prisée pour la navigation GPS en temps réel.
 
-### 3. OpenLayers
-* **Lien :** https://openlayers.org
-* **Type :** Framework SIG complet
-* **Status :** Rejeté (Trop complexe / Overkill)
+**Contraintes :**
+* La mise en place d'un système de coordonnées locales (pour l'intérieur d'un bâtiment fermé) est beaucoup plus laborieuse qu'avec Leaflet.
+* Nécessite idéalement un workflow de données vectorielles pures pour réellement tirer parti de sa puissance.
 
-OpenLayers est reconnue comme la bibliothèque la plus exhaustive du marché, capable de gérer des projections complexes et des formats de données très spécifiques.
+> **Verdict :** Une option très impressionnante pour un rendu "Premium", mais qui introduit une barrière à l'entrée technique (*overhead*) trop élevée pour la configuration initiale de l'application.
 
-* **Pourquoi ce rejet :**
-    * **Poids :** La bibliothèque est significativement plus lourde que Leaflet, ce qui peut impacter les performances sur des appareils mobiles plus anciens.
-    * **Complexité :** L'API est très complexe. Pour un besoin simple de navigation intérieure, OpenLayers représente une solution "Overkill".
-* **Verdict :** À conserver uniquement en dernier recours si des limitations bloquantes étaient découvertes sur Leaflet concernant la gestion des systèmes de coordonnées.
+
+## ❌ 3. OpenLayers (Solution Rejetée)
+
+* **Lien :** [openlayers.org](https://openlayers.org)
+* **Type :** Framework SIG (Système d'Information Géographique) complet
+* **Statut :** 🚫 Rejetée
+
+OpenLayers est historiquement reconnue comme la bibliothèque la plus exhaustive du marché open-source, capable de gérer des projections mathématiques complexes et des formats de données institutionnels.
+
+**Pourquoi ce rejet ?**
+* 🏋️ **Poids conséquent :** Le framework est significativement plus lourd que Leaflet, ce qui est un frein direct aux performances de chargement sur des téléphones d'anciennes générations ou en données cellulaires faibles.
+* 🧠 **Complexité ("Overkill") :** L'API est gigantesque. Pour un besoin relativement contenu de navigation intérieure sur un campus, OpenLayers représente une usine à gaz non justifiée.
+
+> **Verdict :** Solution écartée. À conserver uniquement dans un tiroir si des limitations techniques critiques et bloquantes avaient été découvertes sur Leaflet concernant la logique de superposition de notre graphe, ce qui n'a pas été le cas.
