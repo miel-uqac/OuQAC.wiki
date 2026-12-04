@@ -1,5 +1,5 @@
-> Fonctionnalité développée dans le cadre du projet libre 8WEB101 (automne 2026). Elle est proposée pour la branche d'équipe [`projet-libre-8web101`](https://github.com/miel-uqac/OuQAC/tree/projet-libre-8web101) dans la PR [#2](https://github.com/miel-uqac/OuQAC/pull/2), en cours de relecture, et n'est pas dans `main`.
-> Source de cette page : [`docs/validation-graphe.md`](https://github.com/miel-uqac/OuQAC/blob/feat/validation-graphe/docs/validation-graphe.md).
+> Fonctionnalité développée dans le cadre du projet libre 8WEB101 (automne 2026). Elle est intégrée à la branche d'équipe [`projet-libre-8web101`](https://github.com/miel-uqac/OuQAC/tree/projet-libre-8web101) par la PR [#2](https://github.com/miel-uqac/OuQAC/pull/2) (mergée le 4 décembre 2026). Elle n'est pas encore dans `main`.
+> Source de cette page : [`docs/validation-graphe.md`](https://github.com/miel-uqac/OuQAC/blob/projet-libre-8web101/docs/validation-graphe.md).
 
 Le validateur vérifie que le graphe de navigation (`graph/graph.json`) est cohérent avant qu'il ne serve au calcul d'itinéraire. Il signale les problèmes ; c'est à l'administrateur de les corriger dans le panel admin.
 
