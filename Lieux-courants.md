@@ -96,7 +96,7 @@ Tant qu'aucun lieu n'est marqué, la section affiche « Aucun lieu courant pour 
 
 ## Lien avec la PWA
 
-Le panel communauté importe maintenant `shared/js/places.js`. Une fois la PWA fusionnée (PR #3), ce fichier doit être ajouté à `PRECACHE_URLS` dans `communaute/sw.js`, avec une nouvelle `CACHE_VERSION`, sinon l'application ne s'ouvre plus hors ligne. Le test `tests/pwa.test.js` ne le détecte pas, car il ne parcourt que `communaute/js/`.
+Le panel communauté importe `shared/js/places.js`. Depuis la PR #17, la liste des fichiers gardés hors ligne est générée par `npm run precache`, qui suit les `import` : ce fichier y est automatiquement. Voir [[Mise à jour d'un plan ou d'un fichier précaché]].
 
 ## Tests
 
